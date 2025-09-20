@@ -1,0 +1,485 @@
+/* Variables de color y tipografía */
+:root {
+    --amarillo-js: #F7DF1E;
+    --negro: #000;
+    --azul-acento: #3498DB;
+    --blanco: #FDFEFE;
+    --gris-claro: #2f2f2f;
+}
+
+/* Estilos generales */
+body {
+    font-family: Arial, sans-serif;/*Fuentes del texto */
+    margin: 0;/* Aqui elimina el amrgen prederterminado del body */
+    padding: 0;/* se elimina el padding recomendado*/
+    background-color: var(--negro);/* El color del fondo de la pagina completa */
+    color: var(--blanco);/*Color de letra  */
+}
+
+/* Estilos del encabezado y la navegación */
+header {
+    font-size: 12px;
+    background-color: var(--negro);
+    padding: 1px 20px; 
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/*Apartado de la lista de navegación */
+
+header nav ul {
+    list-style: none;/*Quitamos lo puntos de la lista predeterminado de html al momento de crear los ul */
+    margin: 0;/* eliminaos el margin y el paddin predeterminado */
+    padding: 0;
+    display: flex;/* Se usa para alinear los elementos*/
+    justify-content: center; /*centramos los elementos aqui es de manera horizontal */
+    align-items: center;/* Centramos pero en este caso de manera verical*/
+    position: static;
+    width: 100%;/*Para que ocupe todo el ancho  */
+}
+
+header nav li {
+    margin: 0 15px;
+}
+
+header nav a {
+    position: relative;/* Posisionamiento relativo*/
+    text-decoration: none;/* Eliminamos el subrayado predeterminado de html de los enlaces */
+    color: var(--blanco);
+    font-weight: bold;
+    padding: 20px 0;
+    display: inline-block;/* Permite que el enlace se ajute al padding y al ancho */
+}
+
+header nav img {
+    padding: 10px;
+}
+/*Aqui es donde creamos esa animacion del subrayado que se quita en el menu  */
+/* No se si mas gente lo haga pero en lo personal en algo que siempre hago en los trabajos que realizo es algo como un sello personal ajajaja ademas que siento que se ve bien sin verse execivo */
+header nav a::after {
+    content: '';/*Aqui es donde creamos la parte de la linea que se muestra */
+    position: absolute;/*Le damos un posicionamiento absoluto dentro del enlace   */
+    bottom: 15px;/* Se coloca 10pixeles mas abajo*/
+    left: 0;
+    width: 0;
+    height: 3px;/* El grosor que tendra la linea*/
+    background-color: var(--amarillo-js);/* El color que tendra la linea*/
+    transition: width 0.6s ease;/* Aqui es donde se anima el cambio de ancho*/
+}
+
+/*Gracias al hover es como podemos ver la animacion de la linea al momento de pasar el mouse por ensima  */
+header nav a:hover::after {
+    width: 100%;/* La liea se extiende por todo el ancho*/
+}
+
+/*Codigo de la imagen (Logo de js ) */
+header nav ul img {
+    height: 60px;
+    position: relative;
+    left: -150px;
+    border-radius: 100px;
+}
+
+/* Estilos de la sección de introducción */
+/* Para que se vea mejor decidi meter la imagen desde el css para un mejor control de la misma */
+.intro {
+    position: relative;/*Le damos una posicion y un tamaño y ancho */
+    width: 100%;
+    height: 700px;
+    background-image: url('Imagenes/fondo.jpg');
+    background-size: cover;/*Para que la imagen pase por todo */
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 10%;
+    color: var(--blanco);
+}
+
+.intro::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.intro-contenido {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    text-align: left;
+}
+
+.intro-contenido h2 {
+    font-size: 3.5em;
+    color: var(--blanco);
+    margin-bottom: 20px;
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.intro-contenido p {
+    font-size: 1.2em;
+    color: var(--blanco);
+    margin-bottom: 30px;
+    font-weight: bold;
+    line-height: 1.5;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.intro-contenido button {
+    background-color: var(--amarillo-js);
+    color: var(--negro);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.intro-contenido button:hover {
+    background-color: #e0d04c;
+}
+
+.intro-imagen {
+    flex-shrink: 0;
+    position: relative;
+    left: 15%;
+    z-index: 3;
+}
+.intro-imagen img {
+    width: 300px;
+    height: auto;
+    border-radius: 10px;
+}
+
+/*
+Esta parte se encarga de dar estilo a los bloques de
+    información principales, como "Fundamentos", "Control de Flujo",
+    etc. Incluye estilos para los títulos, párrafos, listas
+    y bloques de código.*/
+main {
+    padding-top: 100px;
+}
+
+.info-seccion {
+    padding: 50px 10%;
+}
+
+.info-contenido {
+    background-color: var(--gris-claro);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.info-contenido h1 {
+    font-size: 2.5em;
+    color: var(--amarillo-js);
+    border-bottom: 2px solid var(--amarillo-js);
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+.info-contenido h2 {
+    font-size: 1.8em;
+    color: var(--azul-acento);
+    margin-top: 40px;
+    margin-bottom: 15px;
+}
+
+.info-contenido p, .info-contenido ul, .info-contenido li {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.info-contenido pre {
+    background-color: var(--negro);
+    color: var(--blanco);
+    padding: 15px;
+    border-radius: 5px;
+    overflow-x: auto;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.info-contenido ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.info-contenido li {
+    margin-bottom: 10px;
+}
+
+.info-contenido li::before {
+   
+    color: var(--amarillo-js);
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+.intro-contenido button:hover {
+    background-color: var(--azul-acento);
+    color: var(--blanco);
+}
+
+/* Estilos de la línea de tiempo dentro del modal */
+.linea-tiempo-container {
+    position: relative;
+    padding: 20px 0;
+    max-height: 70vh; /* Limita la altura del contenedor para que quepa en el modal */
+    overflow-y: auto; /* Agrega scroll si el contenido es demasiado largo */
+}
+
+.linea-tiempo-container::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background-color: var(--gris-claro);
+    transform: translateX(-50%);
+}
+
+.evento {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+    margin-bottom: 30px;
+    background-color: var(--gris-claro);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.evento:nth-child(odd) {
+    flex-direction: row-reverse;
+}
+
+.evento::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 15px;
+    height: 15px;
+    background-color: var(--amarillo-js);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.evento:nth-child(even)::before {
+    left: calc(50% - 7.5px);
+}
+
+.evento:nth-child(odd)::before {
+    right: calc(50% - 7.5px);
+}
+
+.evento .fecha {
+    font-weight: bold;
+    color: var(--azul-acento);
+    font-size: 1.2em;
+    width: 15%;
+    text-align: center;
+}
+
+.evento .titulo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--amarillo-js);
+    width: 30%;
+    text-align: center;
+}
+
+.evento p {
+    font-size: 1em;
+    line-height: 1.6;
+    margin: 0;
+    width: 45%;
+}
+
+/*Esta sección da estilo a la ventana que muestra la
+    línea de tiempo. Define el overlay oscuro y el contenedor
+    del modal con el botón de cierre.
+ */
+.modal-container {
+    display: none; /* Oculta el modal por defecto */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    overflow-y: auto;
+}
+
+.modal {
+    background-color: var(--negro);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    width: 90%;
+    max-width: 900px;
+    position: relative;
+    margin: 20px auto;
+}
+
+.cerrar-modal-btn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 3em;
+    font-weight: bold;
+    color: var(--blanco);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.cerrar-modal-btn:hover {
+    color: var(--azul-acento);
+}
+
+   /* Estos estilos se aplican cuando la pantalla es de 768px
+    o más pequeña. Se encargan de ajustar el menú, la intro
+    y la línea de tiempo para que se vean bien en móviles.*/
+@media (max-width: 768px) {
+    .linea-tiempo-container::before {
+        left: 20px;
+        transform: none;
+    }
+
+    .evento {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-left: 50px;
+        margin-left: 0;
+    }
+
+    .evento:nth-child(odd) {
+        flex-direction: column;
+    }
+
+    .evento::before {
+        left: 13px !important;
+        top: 20px;
+    }
+
+    .evento .fecha, .evento .titulo, .evento p {
+        width: 100%;
+        text-align: left;
+    }
+}
+
+.pie-pagina-referencia {
+    background-color: var(--negro); /* Fondo negro */
+    color: var(--blanco); /* Color de texto blanco */
+    padding: 50px 10%; /* Relleno superior/inferior y horizontal */
+    display: flex; /* Habilita Flexbox para la distribución de columnas */
+    justify-content: space-between; /* Distribuye el espacio entre los elementos (izq, centro, der) */
+    align-items: center; /* Alinea los elementos al centro verticalmente */
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Línea divisoria sutil */
+}
+
+/* Estilos de la sección izquierda del pie de página (Autor y foto) */
+.pie-autor-izquierda {
+    display: flex; /* Utiliza Flexbox para alinear el texto y la imagen */
+    align-items: center; /* Centra los elementos verticalmente */
+    gap: 20px; /* Espacio entre el texto y la imagen */
+}
+
+.pie-autor-izquierda .info-autor h3 {
+    font-size: 1.2em; 
+    margin: 0;
+    font-weight: normal;
+    font-family: 'Times New Roman', serif; 
+}
+
+.pie-autor-izquierda .info-autor p {
+    font-size: 1em; 
+    margin: 0;
+    font-family: 'Times New Roman', serif;
+}
+
+.pie-autor-izquierda .imagen-autor img {
+    height: 70px; /* Tamaño de la foto del autor */
+    width: 70px;
+    border-radius: 50%; /* Borde circular para la foto */
+    object-fit: cover; /* Asegura que la imagen no se deforme */
+    border: 2px solid var(--amarillo-js); /* Borde alrededor de la foto */
+}
+
+/* Estilos de la sección central del pie de página (Enlaces de navegación) */
+.pie-centro {
+    text-align: center; /* Centra los enlaces */
+}
+
+.pie-centro ul {
+    list-style: none; /* Elimina los puntos de la lista */
+    padding: 0; /* Elimina el padding de la lista */
+    margin: 0; /* Elimina el margen de la lista */
+    display: flex; /* Para poner los enlaces en línea horizontal */
+    gap: 20px; /* Espacio entre los enlaces */
+}
+
+.pie-centro a {
+    color: var(--blanco); /* Color del texto del enlace */
+    text-decoration: none; /* Sin subrayado */
+    font-size: 1em; /* Tamaño de fuente */
+    transition: color 0.3s ease; /* Transición suave para el color */
+}
+
+.pie-centro a:hover {
+    color: var(--amarillo-js);
+}
+
+/* Estilos de la sección derecha del pie de página (Logo de JS) */
+.pie-derecha img {
+    height: 50px; /* Tamaño del logo de JavaScript */
+}
+
+
+@media (max-width: 768px) {
+    .pie-pagina-referencia {
+        flex-direction: column; /* Apila las columnas verticalmente */
+        text-align: center; /* Centra el texto de todas las secciones */
+        padding: 30px 5%; /* Ajusta el padding para móviles */
+        gap: 20px;
+    }
+
+    .pie-autor-izquierda {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .pie-autor-izquierda .info-autor {
+        text-align: center;
+    }
+
+    .pie-centro ul {
+        flex-direction: column; /* Apila los enlaces verticalmente */
+        gap: 10px;
+    }
+
+    .pie-derecha img {
+        height: 40px; 
+    }
+}

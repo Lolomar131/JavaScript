@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica no 2</title>
+    <link rel="stylesheet" href="Styles.css">
+</head>
+
+<body>
+
+
+    
+    <!---Apartado del menu principal que son el uso de header se logra tener una organizacion mejor ya que header diferencia del apartado del menu y del main que es el contenido principal-->
+    <header>
+        <nav>
+            <ul>
+                <li><img src="Imagenes/logoJS.png" alt="Logo de JavaScript"></li>
+                <li><a href="#intro-contexto">Introducción y contexto</a></li>
+                <li><a href="#fundamentos">Fundamentos del lenguaje</a></li>
+                <li><a href="#control-flujo">Control de flujo</a></li>
+                <li><a href="#funciones">Funciones</a></li>
+                <li><a href="#objetos">Objetos y colecciones</a></li>
+                <li><a href="#otros-temas">Otros temas básicos</a></li>
+            </ul>
+        </nav>
+    </header>
+<!---Usamos la etiqueta main para dar iniciio a todo lo que sera el -->
+<!---Maneje la redaccion de todo como si fuera una pagina que pueda servir como tutorial de JS en donde se puede conocer la historia y el funcionamiento de distintas cosas-->
+    <main>
+        <div class="intro">
+            <div class="intro-contenido">
+                <h2>JavaScript</h2>
+                <p>
+                    JavaScript es un lenguaje de programación considerado de alto nivel que nos ayuda a poder crear páginas web interactivas. Principalmente nos ayuda a agregar comportamientos dinámicos a las páginas, como lo pueden ser animaciones, validación al momento de hacer un formulario y la manipulación de contenido. A lo largo de esta pagina web aprenderas todo la historia del JavaScript y a como implementarlo que toda la informacion sirva como tutoria. <br><br>
+                    Pulsa el botón para ir a una línea del tiempo de la historia de JavaScript.
+                </p>
+                <button id="abrir-modal-btn">Ver más</button>
+            </div>
+            <div class="intro-imagen">
+                <img src="Imagenes/logoJS2.png" alt="Logo de JavaScript">
+            </div>
+        </div>
+<!---Apartado de la linea del tiempo-->
+        <div id="modal-container" class="modal-container">
+            <div class="modal">
+                <button id="cerrar-modal-btn" class="cerrar-modal-btn">&times;</button>
+                <h1>Línea de tiempo de JavaScript</h1>
+                <div class="linea-tiempo-container">
+                    <div class="evento">
+                        <div class="fecha">1995</div>
+                        <div class="titulo">Inicios</div>
+                        <p>En esa época las páginas web eran estáticas y solo se podía navegar de una página a otra, y se quería romper con este paradigma.</p>
+                    </div>
+                    <div class="evento">
+                        <div class="fecha">1995</div>
+                        <div class="titulo">Primer nombre</div>
+                        <p>Entró con el nombre de "LiveScript" pero luego se decidió cambiar su nombre a "JavaScript" que es el nombre con el que se lo conoce actualmente.</p>
+                    </div>
+                    <div class="evento">
+                        <div class="fecha">1999</div>
+                        <div class="titulo">Revolución</div>
+                        <p>JavaScript revolucionó completamente las páginas web. Microsoft creó su propio navegador conocido como "Internet Explorer" y este utilizaba a su manera el JavaScript.</p>
+                    </div>
+                    <div class="evento">
+                        <div class="fecha">2008</div>
+                        <div class="titulo">Sus diferentes versiones</div>
+                        <p>Se creó sus versiones "1, 2, 3" y la más ambiciosa que fue la cuatro, pero colapsó ya que Microsoft había abandonado el proyecto.</p>
+                    </div>
+                    <div class="evento">
+                        <div class="fecha">2008</div>
+                        <div class="titulo">Creación de "Google Chrome"</div>
+                        <p>Se lanzó una versión más estable conocida como "ecmaScript5".</p>
+                    </div>
+                    <div class="evento">
+                        <div class="fecha">2010</div>
+                        <div class="titulo">La creación de "Node.js"</div>
+                        <p>Un entorno de ejecución de JavaScript, que ofrece manipular JavaScript desde la consola dando paso al mundo de los servidores.</p>
+                    </div>
+                    <div class="evento">
+                        <div class="fecha">2015</div>
+                        <div class="titulo">Creación de la versión "ES6"</div>
+                        <p>Llevó al lenguaje a un estado maduro con grandes capacidades y dejando obsoletas varias librerías.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="info-seccion" id="intro-contexto">
+            <div class="info-contenido">
+                <h1>Introducción y Contexto</h1>
+                <p>Muchas personas siempre se preguntan como funciona las paginas web por dentro asi que a lo largo de esta pagina web hablaremos sobre eso. En esta primer sección “Introducción y contexto” vamos a describir qué es JavaScript, el lenguaje que se encarga de que todo en la pagina web se mueva y reaccione en la pantalla. Veremos cosas como su historia, el verdadero propósito de este lenguaje y si de verdad tiene alguna relación con el famoso lenguaje de programación Java. También entenderemos como se integra con HTML y CSS para que las paginas web que creamos sean mucho mas que solo texto. </p>
+                
+                <h2>¿Qué es JavaScript y cuáles son sus principales usos en la web?</h2>
+                <p>JavaScript es como el motor de la interactividad en la web. Es un lenguaje que nos permite hacer que las páginas no sean solo texto estático, sino que reaccionen a lo que hacemos. Piensa en cosas como validar formularios, animaciones o mostrar y ocultar elementos. Sus usos principales son darle vida a la web del lado del cliente, es decir, en el navegador del usuario.</p>
+                
+                <h2>¿En qué año y con qué propósito se creó JavaScript?</h2>
+                <p>Se creó en **1995** por Brendan Eich. La idea era simple: querían un lenguaje que sirviera para que los desarrolladores web pudieran hacer páginas más interactivas sin complicarse tanto. Al principio se llamó LiveScript, pero después le cambiaron el nombre a JavaScript para que sonara parecido a Java, que en ese momento era muy popular.</p>
+                
+                <h2>¿Por qué JavaScript no es lo mismo que Java?</h2>
+                <p>Aunque sus nombres se parecen, **JavaScript** y **Java** son lenguajes completamente distintos. La única razón del parecido en el nombre fue por marketing. Java es un lenguaje más robusto, que se usa para crear aplicaciones de escritorio o para grandes sistemas. JavaScript, en cambio, se enfoca en la web y es mucho más ligero.</p>
+                
+                <h2>¿Cómo se complementa JavaScript con HTML y CSS?</h2>
+                <p>Imagina que una página web es una casa. **HTML** es la estructura (las paredes, las habitaciones). **CSS** es el diseño interior (los colores de las paredes, los muebles, las cortinas). Y **JavaScript** es todo lo que hace a la casa funcional e interactiva (los interruptores de la luz, el termostato, las alarmas). Cada uno tiene un rol específico pero se necesitan entre sí para que la casa funcione.</p>
+            </div>
+        </section>
+
+        <section class="info-seccion" id="fundamentos">
+            <div class="info-contenido">
+                <h1>Fundamentos del lenguaje</h1>
+                <p>Ya que sabemos para qué sirve JavaScript, ¡es hora de ensuciarnos las manos! En esta parte, te voy a explicar lo básico del lenguaje. Veremos cómo se escribe el código, cómo se dejan notas para no perdernos y, lo más importante, qué tipos de datos y variables podemos usar. Aprenderás a diferenciar entre `var`, `let` y `const` y a usar los operadores para hacer todo tipo de cálculos y comparaciones.</p>
+
+                <h2>¿Cuál es la sintaxis básica de JavaScript y cómo se escriben comentarios?</h2>
+                <p>La sintaxis de **JavaScript** es bastante flexible. Las instrucciones suelen terminar con punto y coma (`;`). Para agrupar código se usan llaves `{}`. Para escribir notas o recordatorios que el navegador ignora, puedes usar `//` para una línea de comentario o `/* */` para varias líneas.</p>
+                <pre><code>// Este es un comentario
+console.log("Hola");
+
+/* Este es un
+comentario
+más largo */</code></pre>
+
+                <h2>¿Qué diferencias hay entre var, let y const?</h2>
+                <p>Esto es clave. Son las palabras que usas para declarar variables:
+                <ul>
+                    <li>**var**: es la forma antigua. A veces es un poco confuso su comportamiento.</li>
+                    <li>**let**: es para variables que pueden cambiar de valor. Es la forma moderna y la más común para variables "normales".</li>
+                    <li>**const**: es para variables que no van a cambiar. Por ejemplo, si guardas un valor que nunca se va a modificar, usa `const`. Es una buena práctica usar `const` siempre que puedas para evitar errores.</li>
+                </ul>
+                </p>
+
+                <h2>¿Cuáles son los tipos de datos primitivos en JavaScript? Da un ejemplo de cada uno.</h2>
+                <p>Los datos primitivos son la base del lenguaje:
+                <ul>
+                    <li>**String**: Texto. Ejemplo: `"esto es un texto"`.</li>
+                    <li>**Number**: Números. Ejemplo: `100` o `3.14`.</li>
+                    <li>**Boolean**: Verdadero o falso. Ejemplo: `true` o `false`.</li>
+                    <li>**Undefined**: Cuando una variable existe pero no tiene un valor asignado.</li>
+                    <li>**Null**: Un valor que representa la ausencia de un valor, pero de forma intencional.</li>
+                </ul>
+                </p>
+
+                <h2>¿Qué diferencia hay entre un array y un objeto en JavaScript?</h2>
+                <p>Un **array** es una lista de cosas, ordenada por un índice numérico. Piénsalo como una fila. Por ejemplo: `['manzana', 'plátano', 'pera']`. Se accede a cada elemento por su posición (0, 1, 2...). Un **objeto** es una colección de datos que no están ordenados, pero cada uno tiene un nombre. Es como una ficha con información. Por ejemplo: `{ nombre: 'Juan', edad: 30 }`. Se accede a los datos usando los nombres, como `nombre` o `edad`.</p>
+                
+                <h2>¿Qué son y cómo se usan los operadores aritméticos, lógicos y relacionales?</h2>
+                <p>
+                <ul>
+                    <li>Los **operadores aritméticos** son los que ya conoces de las matemáticas: `+` (suma), `-` (resta), `*` (multiplicación), `/` (división).</li>
+                    <li>Los **operadores lógicos** se usan para combinar condiciones: `&&` (y), `||` (o), `!` (no).</li>
+                    <li>Los **operadores relacionales** comparan valores: `==` (igual), `>` (mayor que), `<` (menor que), etc. Es importante usar el triple igual `===` que compara el valor y el tipo de dato, es más seguro.</li>
+                </ul>
+                </p>
+            </div>
+        </section>
+
+        <section class="info-seccion" id="control-flujo">
+            <div class="info-contenido">
+                <h1>Control de flujo</h1>
+                <p>Una página web no es solo una lista de instrucciones, a veces necesita tomar decisiones. En esta sección, te mostraré cómo darle esa "inteligencia" a tu código. Aprenderás a usar las sentencias condicionales como `if`, `else` y `switch` para que el programa haga una cosa u otra según la situación. También veremos los bucles `for` y `while`, que nos ayudan a repetir acciones sin tener que escribir el mismo código una y otra vez.</p>
+
+                <h2>¿Cómo funcionan las sentencias condicionales if, else y switch?</h2>
+                <p>
+                <ul>
+                    <li>**if** ejecuta un código si la condición es verdadera.</li>
+                    <li>**else** se usa con `if` para ejecutar un código alternativo si la condición es falsa.</li>
+                    <li>**switch** es como una serie de `if` encadenados, pero más organizada y legible cuando tienes muchos casos para una misma variable.</li>
+                </ul>
+                </p>
+
+                <h2>¿Cuáles son las diferencias entre los bucles for, while y do...while?</h2>
+                <p>Los bucles se usan para repetir una acción:
+                <ul>
+                    <li>**for**: ideal cuando sabes de antemano cuántas veces necesitas repetir el código.</li>
+                    <li>**while**: se repite mientras una condición sea verdadera. El código puede no ejecutarse si la condición es falsa desde el principio.</li>
+                    <li>**do...while**: parecido a `while`, pero la condición se verifica al final, lo que garantiza que el código se ejecute al menos una vez.</li>
+                </ul>
+                </p>
+
+                <h2>¿Para qué sirven las palabras clave break y continue?</h2>
+                <p>
+                <ul>
+                    <li>**break**: se usa para detener un bucle de inmediato. Si encuentras lo que buscas, puedes salir del bucle.</li>
+                    <li>**continue**: sirve para saltarse la iteración actual de un bucle y pasar a la siguiente.</li>
+                </ul>
+                </p>
+            </div>
+        </section>
+        
+        <section class="info-seccion" id="funciones">
+            <div class="info-contenido">
+                <h1>Funciones</h1>
+                <p>¿Te imaginas tener que escribir el mismo código cada vez que necesitas hacer una operación? ¡Sería una locura! Para eso existen las funciones. En este apartado, te enseñaré a crear bloques de código reutilizables para que tu trabajo sea mucho más eficiente. Hablaremos de los parámetros y de lo que una función te puede devolver. Además, conoceremos las funciones flecha, una forma más moderna y rápida de escribir tu código, y entenderemos el concepto del "scope" para que tus variables no se salgan de control.</p>
+
+                <h2>¿Cómo se declara una función y cómo se llama en JavaScript?</h2>
+                <p>Una **función** es un bloque de código que puedes reutilizar. Para declararla, usas la palabra `function` y le das un nombre, seguido de paréntesis y llaves. Para llamarla, solo escribes su nombre con paréntesis.</p>
+                <pre><code>// Declarar
+function saludar() {
+  console.log("¡Hola!");
+}
+
+// Llamar
+saludar();</code></pre>
+                
+                <h2>¿Qué significa que una función tenga parámetros y un valor de retorno?</h2>
+                <p>Los **parámetros** son la información que le pasas a la función para que trabaje con ella. Por ejemplo, una función para sumar necesita los números que va a sumar como parámetros. El **valor de retorno** es el resultado que la función "devuelve" después de hacer su trabajo.</p>
+
+                <h2>¿Qué son las funciones flecha (=>) y qué ventajas tienen?</h2>
+                <p>Las **funciones flecha** son una forma más moderna y corta de escribir funciones. Se ven así: `const sumar = (a, b) => a + b;`. Son más concisas y, a veces, más fáciles de entender. Son muy populares en el desarrollo web moderno.</p>
+
+                <h2>¿Qué es el scope en JavaScript y cómo afecta a las variables?</h2>
+                <p>El **scope** (alcance) es la parte del código donde una variable es visible y accesible. Hay dos tipos principales:
+                <ul>
+                    <li>**Global**: la variable se puede usar en cualquier lugar del código.</li>
+                    <li>**Local**: la variable solo se puede usar dentro del bloque de código donde se definió, como dentro de una función.</li>
+                </ul>
+                Entender el scope es importante para no cometer errores y evitar que las variables se "sobreescriban".</p>
+            </div>
+        </section>
+        
+        <section class="info-seccion" id="objetos">
+            <div class="info-contenido">
+                <h1>Objetos y colecciones</h1>
+                <p>Cuando empieces a manejar más información, necesitarás organizarla de una forma ordenada. Esta sección es perfecta para eso. Aquí te explicaré la diferencia entre los **arrays** (que son como listas) y los **objetos** (que son como fichas de información). Aprenderás a usarlos y a manipularlos con métodos super útiles como `push`, `pop` y `map`, que te harán la vida mucho más fácil.</p>
+
+                <h2>¿Cómo se declara un objeto y cómo se accede a sus propiedades?</h2>
+                <p>Para declarar un objeto, usas llaves `{}` y dentro pones las propiedades con `nombre: valor`. Para acceder a esos valores, puedes usar un punto o corchetes.</p>
+                <pre><code>const carro = { marca: 'Toyota', modelo: 'Corolla' };
+
+// Acceder
+console.log(carro.marca);
+console.log(carro['modelo']);</code></pre>
+                
+                <h2>¿Qué diferencia hay entre una propiedad y un método en un objeto?</h2>
+                <p>Una **propiedad** es solo un dato. Por ejemplo, en el objeto `carro`, `marca` y `modelo` son propiedades. Un **método** es una función que está dentro de un objeto. Un ejemplo sería un método `carro.acelerar()` que hiciera algo con los datos del objeto.</p>
+                
+                <h2>Menciona al menos 3 métodos básicos de los arrays y explica cómo funcionan.</h2>
+                <p>Los arrays tienen muchos métodos que nos facilitan la vida. Aquí hay tres muy útiles:
+                <ul>
+                    <li>**.push()**: Añade un elemento al final del array. Piensa en él como "empujar" un elemento a la fila.</li>
+                    <li>**.pop()**: Elimina el último elemento del array.</li>
+                    <li>**.map()**: Recorre todos los elementos del array y crea uno nuevo con los resultados de aplicarles una función. Es muy útil para transformar una lista de datos en otra.</li>
+                </ul>
+                </p>
+            </div>
+        </section>
+
+        <section class="info-seccion" id="otros-temas">
+            <div class="info-contenido">
+                <h1>Otros temas básicos</h1>
+                <p>Para que tu página web sea realmente interactiva, hay unos conceptos que no te puedes perder. En esta última sección, vamos a hablar del **DOM**, que es como un mapa de tu página para que JavaScript pueda interactuar con cada elemento. También veremos qué son los **eventos** (los clics, los movimientos del mouse) y cómo reaccionar a ellos. Y, por último, te mostraré la herramienta más importante de un desarrollador web: la consola del navegador, y para qué nos sirve.</p>
+                
+                <h2>¿Qué es el DOM y por qué es importante en el uso de JavaScript en páginas web?</h2>
+                <p>El **DOM** (Document Object Model) es como una representación en forma de árbol de tu página HTML. Cada etiqueta, texto y atributo se convierte en un "nodo" en ese árbol. El **DOM** es crucial porque es la única forma en que **JavaScript** puede "ver" y modificar los elementos de la página. Si quieres cambiar el texto de un párrafo o mostrar una imagen, necesitas usar el DOM. </p>
+
+                <h2>¿Qué es un evento en JavaScript y menciona al menos 3 ejemplos comunes?</h2>
+                <p>Un **evento** es una acción que ocurre en la página, como un clic, un movimiento del mouse o una tecla que se presiona. **JavaScript** puede "escuchar" estos eventos y reaccionar. Ejemplos comunes son:
+                <ul>
+                    <li>`click`: Cuando se hace clic en un botón.</li>
+                    <li>`mouseover`: Cuando el cursor pasa por encima de un elemento.</li>
+                    <li>`submit`: Cuando se envía un formulario.</li>
+                </ul>
+                </p>
+                
+                <h2>¿Cuál es la diferencia entre alert, prompt y console.log?</h2>
+                <p>Son formas de interactuar con el usuario o de revisar el código:
+                <ul>
+                    <li>`alert()`: Muestra una ventana emergente con un mensaje.</li>
+                    <li>`prompt()`: Muestra una ventana emergente que le pide al usuario que escriba algo.</li>
+                    <li>`console.log()`: Muestra mensajes en la consola del navegador. Es la mejor forma de ver los valores de las variables o de verificar si una parte del código se está ejecutando.</li>
+                </ul>
+                </p>
+                
+                <h2>¿Cómo se abre la consola del navegador y qué ventajas tiene usarla para depurar código?</h2>
+                <p>Para abrir la consola del navegador, generalmente presionas `F12` o `Ctrl + Shift + I` (en Windows) o `Cmd + Opt + I` (en Mac). Las ventajas de usarla son enormes. Puedes ver los errores de tu código, ver los mensajes de `console.log()` que te ayudan a rastrear problemas, y hasta probar pequeños fragmentos de código. Es una herramienta indispensable para cualquier desarrollador.</p>
+            </div>
+        </section>
+
+    </main>
+
+    
+        <footer class="pie-pagina-referencia">
+        <div class="pie-autor-izquierda">
+            <div class="info-autor">
+                <h3>Página creada por:</h3>
+                <p>Jose Oswaldo Tienda Mendoza</p>
+            </div>
+            <div class="imagen-autor">
+                <img src="Imagenes/Autor.jpeg" alt="Foto del autor">
+            </div>
+        </div>
+        <div class="pie-centro">
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Sobre la página</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </div>
+        <div class="pie-derecha">
+            <img src="Imagenes/logoJS2.png" alt="Logo de JavaScript">
+        </div>
+    </footer>
+
+
+    <!---Link para que nuestro .js sirva en el HTML-->
+    <script src="Script.js"></script>
+
+</body>
+
+</html>
